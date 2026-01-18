@@ -54,6 +54,10 @@ set whichwrap+=<,>,h,l
 
 " MAPPINGS ----------------------------------------------------------------- {{{
 
+" Always move one line up or down.
+noremap j gj
+noremap k gk
+
 " Center the cursor vertically when moving to the next word during a search.
 nnoremap n nzz
 nnoremap N Nzz
