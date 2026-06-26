@@ -54,21 +54,23 @@ set whichwrap+=<,>,h,l
 
 " MAPPINGS ----------------------------------------------------------------- {{{
 
-" Always move one visual line up or down.
+" Motion in wrapped lines
 noremap j gj
 noremap k gk
-
-" Always go to beginning or end of visual line.
-noremap 0 g0
 noremap $ g$
+noremap 0 g0
 
-" Center the cursor vertically when moving to the next word during a search.
+" Insertion in wrapped lines
+nnoremap A g$a
+nnoremap I g0i
+
+" Center the cursor vertically when moving between search results.
 nnoremap n nzz
 nnoremap N Nzz
 
 " Center the cursor vertically when moving up and down.
-nnoremap <c-u> <c-u>zz
-nnoremap <c-d> <c-d>zz
+noremap <c-u> <c-u>zz
+noremap <c-d> <c-d>zz
 
 " Yank from cursor to the end of line.
 nnoremap Y y$
@@ -116,3 +118,8 @@ augroup filetype_vim
 augroup END
 
 " }}}
+
+
+" 42 Header
+let g:user42 = 'brensant'
+let g:mail42 = 'brensant@student.42.fr'
