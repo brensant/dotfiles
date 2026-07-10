@@ -118,8 +118,3 @@ augroup filetype_vim
 augroup END
 
 " }}}
-
-
-" 42 Header
-let g:user42 = 'brensant'
-let g:mail42 = 'brensant@student.42.fr'
