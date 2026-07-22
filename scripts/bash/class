@@ -32,7 +32,7 @@ class ${CLASSNAME} {
 
 };
 
-#endif // ${CLASSNAME^^}_HPP " \
+#endif // ${CLASSNAME^^}_HPP" \
 	> $FILE_HPP
 
 	# Class definition
