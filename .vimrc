@@ -57,8 +57,8 @@ set whichwrap+=<,>,h,l
 " Motion in wrapped lines
 noremap j gj
 noremap k gk
-noremap $ g$
-noremap 0 g0
+" noremap $ g$
+" noremap 0 g0
 
 " Insertion in wrapped lines
 nnoremap A g$a
