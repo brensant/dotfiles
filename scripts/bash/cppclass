@@ -2,54 +2,56 @@
 
 ##
 # DESCRIPTION
-# 
+#
 # Creates a pair of .hpp and .cpp files for every argument, following the
 # "canonical" C++98 class template. Does not overwrite existing files.
 #
 # USAGE
-# 
+#
 # cppclass <class_name> [<class_name>...]
 ##
 
 if [[ $# == 0 ]]; then
-        echo "Usage: $(basename $0) <classname> [<classname>...]"
-        exit 2
+	echo "Usage: $(basename $0) <classname> [<classname>...]"
+	exit 2
 fi
 
 for arg; do
+
 # Generate .hpp file
-        if [[ -f "$arg.hpp" ]]; then
-                echo "File $arg.hpp already exists."
-        else
-                echo "Creating $arg.hpp..."
-                echo \
+
+	if [[ -f "$arg.hpp" ]]; then
+		echo "File $arg.hpp already exists."
+	else
+		echo "Creating $arg.hpp..."
+		echo \
 "#ifndef ${arg^^}_HPP
 # define ${arg^^}_HPP
 
 class ${arg} {
   public:
-        ${arg}();
-        ${arg}(const ${arg}& other);
+	${arg}();
+	${arg}(const ${arg}& other);
 
-        ${arg}& operator=(const ${arg}& other);
+	${arg}& operator=(const ${arg}& other);
 
-        ~${arg}();
+	~${arg}();
 
   private:
 
 };
 
 #endif // ${arg^^}_HPP" \
-                > "$arg.hpp"
-        fi
+		> "$arg.hpp"
+	fi
 
 # Generate .cpp file
 
-        if [[ -f "$arg.cpp" ]]; then
-                echo "File $arg.cpp already exists."
-        else
-                echo "Creating $arg.cpp..."
-                echo \
+	if [[ -f "$arg.cpp" ]]; then
+		echo "File $arg.cpp already exists."
+	else
+		echo "Creating $arg.cpp..."
+		echo \
 "#include \"${arg}.hpp\"
 
 /*********************************** TYPES ************************************/
@@ -81,10 +83,8 @@ ${arg}::~${arg}()
 /****************************** HELPER FUNCTIONS ******************************/
 
 /* OPERATORS */" \
-                > "$arg.cpp"
-        fi
-
-        echo
+		> "$arg.cpp"
+	fi
 done
 
 echo "Done!"
