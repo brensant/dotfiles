@@ -61,8 +61,8 @@ noremap k gk
 " noremap 0 g0
 
 " Insertion in wrapped lines
-nnoremap A g$a
-nnoremap I g0i
+" nnoremap A g$a
+" nnoremap I g0i
 
 " Center the cursor vertically when moving between search results.
 nnoremap n nzz
